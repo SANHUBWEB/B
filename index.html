@@ -2,8 +2,24 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>IPTV Personal Channel Manager</title>
 <style>
 :root{color-scheme:light;--bg:#f5f7fa;--panel:#ffffff;--line:#dce2e9;--text:#182230;--muted:#64748b;--blue:#2563eb;--green:#15803d;--amber:#b7791f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:#ffffff;border-bottom:1px solid var(--line);padding:18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(15,23,42,.04)}h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:13px}.wrap{max-width:1200px;margin:auto;padding:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px}h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}input,select,button{width:100%;background:#ffffff;color:#182230;border:1px solid #cbd5e1;border-radius:9px;padding:11px;font:inherit}input[type=checkbox]{width:auto;accent-color:#55a2ff}button{background:var(--blue);color:#ffffff;border:0;font-weight:650;cursor:pointer}button.secondary{background:#e9eef5;color:#243247;border:1px solid #d5dde7}button.green{background:var(--green);color:#ffffff}button.warn{background:#b7791f;color:#ffffff}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:140px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.stat{padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#ffffff}.stat b{display:block;font-size:21px}.muted,.help{color:var(--muted)}.help{font-size:12px;line-height:1.5}.status{white-space:pre-wrap;color:#81d8ad;font-size:13px;margin-top:10px}.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0}.tablebox{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:900px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:12px}th{background:#edf2f7;color:#263449;position:sticky;top:0}td input,td select{padding:7px;min-width:105px}td .url{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tag{display:inline-block;background:#e8eef6;color:#334155;border-radius:20px;padding:3px 8px}.ok{color:#15803d;font-weight:700}.bad{color:#b45309;font-weight:700}.hide{display:none}.urlout{word-break:break-all;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid var(--line)}@media(max-width:720px){.grid,.filters{grid-template-columns:1fr}.wrap{padding:10px}.panel{padding:12px}header{padding:14px}}
-</style></head><body>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:#ffffff;border-bottom:1px solid var(--line);padding:18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(15,23,42,.04)}h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:13px}.wrap{max-width:1200px;margin:auto;padding:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px}h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}input,select,button{width:100%;background:#ffffff;color:#182230;border:1px solid #cbd5e1;border-radius:9px;padding:11px;font:inherit}input[type=checkbox]{width:auto;accent-color:#55a2ff}button{background:var(--blue);color:#ffffff;border:0;font-weight:650;cursor:pointer}button.secondary{background:#e9eef5;color:#243247;border:1px solid #d5dde7}button.green{background:var(--green);color:#ffffff}button.warn{background:#b7791f;color:#ffffff}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:140px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.stat{padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#ffffff}.stat b{display:block;font-size:21px}.muted,.help{color:var(--muted)}.help{font-size:12px;line-height:1.5}.status{white-space:pre-wrap;color:#81d8ad;font-size:13px;margin-top:10px}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:12px 0}.tablebox{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:1050px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:12px}th{background:#edf2f7;color:#263449;position:sticky;top:0}td input,td select{padding:7px;min-width:105px}td .url{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tag{display:inline-block;background:#e8eef6;color:#334155;border-radius:20px;padding:3px 8px}.ok{color:#15803d;font-weight:700}.bad{color:#b45309;font-weight:700}.hide{display:none}.urlout{word-break:break-all;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid var(--line)}@media(max-width:720px){.grid,.filters{grid-template-columns:1fr}.wrap{padding:10px}.panel{padding:12px}header{padding:14px}.filters input{grid-column:1/-1}.player-screen{width:100%;max-width:100%}} 
+.player-layout{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.player-screen{position:relative;width:min(100%,360px);aspect-ratio:16/9;background:#101827;border-radius:10px;overflow:hidden}
+.player-screen video{width:100%;height:100%;display:block;background:#101827}
+#playerPlaceholder{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;pointer-events:none;text-align:center;padding:12px}
+#playerPlaceholder.off{display:none}.player-info{flex:1;min-width:180px}
+.player-info button{max-width:180px}.playChannel{width:auto;padding:6px 10px;font-size:12px}
+
+
+.ultimate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ultimate-grid input,.ultimate-grid select{min-width:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.toolbar button{flex:1;min-width:130px}
+.small-stat{font-size:12px;color:var(--muted)}
+.favorite{color:#d69e00;font-size:18px;cursor:pointer;border:0;background:transparent;width:auto;padding:2px}
+.number-input{width:76px!important;min-width:76px!important}
+@media(max-width:720px){.ultimate-grid{grid-template-columns:1fr}.toolbar button{min-width:100%}}
+</style><script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script></head><body>
 <header><div class="wrap" style="padding:0"><h1>📺 IPTV Personal Channel Manager</h1><p>Import • Match EPG • Curate • Publish your own M3U on GitHub Pages</p></div></header>
 <main class="wrap">
 <section class="panel"><h2>1. Import your IPTV playlist and EPG</h2>
@@ -12,13 +28,56 @@
 <div class="grid"><div><label>Import downloaded M3U file (CORS fallback)</label><input id="m3uFile" type="file" accept=".m3u,.m3u8,.txt"></div><div><label>Import downloaded EPG file (XML / GZ)</label><input id="epgFile" type="file" accept=".xml,.gz"></div></div>
 <div id="status" class="status">Ready. Paste both URLs and choose Fetch URLs & Auto Match.</div>
 <p class="help">If a provider blocks browser requests (CORS), download the playlist and EPG files and import them here. GZIP support depends on the browser. This tool organizes playlist entries; it does not provide or unlock TV streams.</p></section>
+<section class="panel" id="playerPanel"><h2>📺 Mini Player</h2>
+<div class="player-layout"><div class="player-screen"><video id="miniPlayer" controls playsinline preload="none"></video><div id="playerPlaceholder">Select a channel and tap Play</div></div>
+<div class="player-info"><b id="nowPlaying">No channel selected</b><p class="help" id="playerMessage">Small preview player. Playback depends on stream availability and format.</p><button type="button" class="secondary" id="stopPlayer">Stop playback</button></div></div></section>
+<section class="panel" id="languageVisibilityPanel"><h2>🌐 Language Visibility — Show / Hide</h2>
+<p class="help">Jis language ke channels nahi dekhne, uska checkbox off kar dein. Off language ke channels table, My Ready List aur exported/published M3U mein nahi aayenge. Dobara show karne ke liye checkbox on karein.</p>
+<div id="languageVisibilityOptions" class="grid"><span class="muted">Playlist import karne ke baad milne wali languages yahan dikhenge. Channel ki language table mein manually bhi set kar sakte hain.</span></div>
+<div class="actions"><button type="button" class="secondary" id="showAllLanguages">Show all languages</button><button type="button" class="secondary" id="hideAllLanguages">Hide all languages</button></div>
+</section>
+<section class="panel" id="ultimateManager">
+<h2>⚙️ Ultimate Channel Management</h2>
+<p class="help">Add, edit, organize, favourite and number channels. Changes are automatically saved in this browser.</p>
+<div class="ultimate-grid">
+ <div><label>Channel name</label><input id="newChannelName" placeholder="Channel name"></div>
+ <div><label>Stream URL</label><input id="newChannelUrl" placeholder="https://...m3u8"></div>
+ <div><label>Language</label><select id="newChannelLang"></select></div>
+ <div><label>Category / Folder</label><input id="newChannelCat" placeholder="News / Movies / Sports"></div>
+ <div><label>Channel number (optional)</label><input id="newChannelNumber" type="number" min="1" placeholder="Auto"></div>
+ <div><label>Logo URL (optional)</label><input id="newChannelLogo" placeholder="https://...logo.png"></div>
+</div>
+<div class="toolbar">
+ <button type="button" id="addChannel">＋ Add Channel</button>
+ <button type="button" class="secondary" id="favoriteOnly">⭐ Show Favourites</button>
+ <button type="button" class="secondary" id="clearFavoriteFilter">Show All Channels</button>
+ <button type="button" class="secondary" id="deleteUnused">Delete Unselected</button>
+</div>
+<div class="ultimate-grid">
+ <div><label>Find / merge category (source)</label><select id="mergeFrom"></select></div>
+ <div><label>Merge into category (target)</label><input id="mergeTo" placeholder="Target category name"></div>
+ <div style="display:flex;align-items:end"><button type="button" class="secondary" id="mergeCategories">Merge Categories</button></div>
+</div>
+<p class="help" id="ultimateStatus">Ready. Your existing channels and settings are preserved.</p>
+</section>
 <section class="panel"><h2>2. Review matches and build your channel list</h2>
 <div class="stats"><div class="stat"><b id="nAll">0</b><span class="muted">Imported</span></div><div class="stat"><b id="nMatch">0</b><span class="muted">EPG matched</span></div><div class="stat"><b id="nUn">0</b><span class="muted">Unmatched</span></div><div class="stat"><b id="nKeep">0</b><span class="muted">Selected</span></div><div class="stat"><b id="nUnknown">0</b><span class="muted">Needs review</span></div></div>
-<div class="filters"><input id="search" placeholder="Search channel name or EPG ID"><select id="langFilter"><option value="">All languages</option><option>English</option><option>Hindi</option><option>Marathi</option><option>Unknown</option></select><select id="matchFilter"><option value="">All EPG statuses</option><option value="matched">EPG matched only</option><option value="unmatched">EPG not matched</option><option value="noepg">EPG file not loaded</option><option value="unknown">Unknown language/category</option></select></div>
+<div class="filters"><input id="search" placeholder="Search channel name or EPG ID"><select id="langFilter"><option value="">All languages</option><option>English</option><option>Hindi</option><option>Marathi</option><option>Punjabi</option><option>Telugu</option><option>Tamil</option><option>Kannada</option><option>Malayalam</option><option>Bengali</option><option>Gujarati</option><option>Odia</option><option>Assamese</option><option>Bhojpuri</option><option>Urdu</option><option>Unknown</option></select><select id="catFilter"><option value="">All categories</option></select><select id="matchFilter"><option value="">All EPG statuses</option><option value="matched">EPG matched only</option><option value="unmatched">EPG not matched</option><option value="noepg">EPG file not loaded</option><option value="unknown">Unknown language/category</option></select></div>
 <div class="actions"><button class="secondary" id="selectVisible">Select filtered</button><button class="secondary" id="deselectVisible">Deselect filtered</button><button class="secondary" id="dedupe">Remove duplicate streams</button><button class="green" id="export">Download curated M3U</button></div>
-<div class="tablebox"><table><thead><tr><th>Use</th><th>Channel / Original ID</th><th>Language</th><th>Category</th><th>EPG status</th><th>Matched EPG ID (editable)</th><th>Stream URL</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="muted">Import a playlist to begin.</td></tr></tbody></table></div>
+<div class="tablebox"><table><thead><tr><th>Play</th><th>Use</th><th>★</th><th>No.</th><th>Channel / Original ID</th><th>Language</th><th>Category</th><th>EPG status</th><th>Matched EPG ID (editable)</th><th>Stream URL</th><th>Manage</th></tr></thead><tbody id="rows"><tr><td colspan="11" class="muted">Import a playlist to begin.</td></tr></tbody></table></div>
 <p class="help">The automatic language/category labels are best-effort guesses. Review and correct Unknown entries before publishing. Matching uses exact tvg-id first, then exact normalized display-name matching; it does not guarantee every channel has a guide.</p></section>
-<section class="panel"><h2>3. Publish your own permanent M3U link with GitHub</h2>
+<section class="panel" id="myListPanel"><h2>📂 3. My Ready List — Language & Category Wise</h2>
+<p class="help">Channel ki Language aur Category set karne ke baad yahan apni final list taiyar karein. Sirf “Use” checked channels list mein aayenge.</p>
+<div class="actions">
+<button class="green" id="buildMyList">Build / Refresh My List</button>
+<button class="secondary" id="downloadMyList" disabled>Download M3U</button>
+<button class="secondary" id="downloadMyListCsv" disabled>Download CSV</button>
+</div>
+<div class="stats"><div class="stat"><b id="readyTotal">0</b><span class="muted">List channels</span></div><div class="stat"><b id="readyLangs">0</b><span class="muted">Languages</span></div><div class="stat"><b id="readyCats">0</b><span class="muted">Categories</span></div></div>
+<div id="myListPreview" class="urlout" style="max-height:420px;overflow:auto">Your completed list will appear here after tapping “Build / Refresh My List”.</div>
+<p class="help" id="myListStatus">Tip: correct each channel’s language and category in the table, then build your list.</p>
+</section>
+<section class="panel"><h2>4. Publish your own permanent M3U link with GitHub</h2>
 <div class="grid"><div><label>GitHub username / organization</label><input id="owner" placeholder="your-github-username"></div><div><label>Repository name</label><input id="repo" placeholder="iptv-personal-channels"></div><div><label>Branch</label><input id="branch" value="main"></div><div><label>File path inside repository</label><input id="path" value="playlists/my-channels.m3u"></div></div>
 <label>Fine-grained GitHub Personal Access Token (Contents: Read and write for this repository)</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_..." />
 <p class="help">Token is used in memory only for this publishing action and is not saved in localStorage or included in the exported playlist. Create a fine-grained token limited to this one repository, with Contents permission set to Read and write. Never share the token.</p>
@@ -26,40 +85,166 @@
 <label>Online playlist URL</label><div class="urlout" id="publishedUrl">Enter repository details to preview the GitHub Pages URL.</div>
 <div class="help">Expected GitHub Pages URL for a project site: https://USERNAME.github.io/REPOSITORY/playlists/my-channels.m3u . Enable Pages in repository Settings → Pages (Deploy from a branch, main, /(root)). First deployment may take a few minutes. The published file is committed to your repository; the public link works only after Pages is enabled and the repository/site is public (or access is otherwise configured).</div>
 <div id="publishStatus" class="status"></div></section>
-<section class="panel"><h2>4. Backup / restore</h2><div class="actions"><button class="secondary" id="backup">Download JSON backup</button><button class="secondary" id="restore">Restore JSON backup</button><button class="secondary" id="csv">Download review CSV</button></div><input id="jsonFile" class="hide" type="file" accept=".json"></section>
+<section class="panel"><h2>5. Backup / restore</h2><div class="actions"><button class="secondary" id="backup">Download JSON backup</button><button class="secondary" id="restore">Restore JSON backup</button><button class="secondary" id="csv">Download review CSV</button></div><input id="jsonFile" class="hide" type="file" accept=".json"></section>
 </main>
 <script>
-const $=id=>document.getElementById(id);let channels=[],epg=[],repoSha=null;
+const $=id=>document.getElementById(id);let channels=[],epg=[],repoSha=null,hlsInstance=null,hiddenLanguages=[]; 
+function languageNames(){return [...new Set(channels.map(c=>c.lang||'Unknown'))].sort((a,b)=>a.localeCompare(b))}
+function languageIsVisible(lang){return !hiddenLanguages.includes(lang||'Unknown')}
+function renderLanguageVisibility(){
+ const box=$('languageVisibilityOptions'),langs=languageNames();
+ if(!langs.length){box.innerHTML='<span class="muted">Playlist import karne ke baad milne wali languages yahan dikhenge. Channel ki language table mein manually bhi set kar sakte hain.</span>';return}
+ box.innerHTML=langs.map(lang=>`<label style="display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);font-size:14px"><input type="checkbox" class="language-visible" value="${esc(lang)}" ${languageIsVisible(lang)?'checked':''}> <b>${esc(lang)}</b> <span class="muted">(${channels.filter(c=>(c.lang||'Unknown')===lang).length})</span></label>`).join('');
+}
+$('languageVisibilityOptions').addEventListener('change',e=>{
+ if(!e.target.classList.contains('language-visible'))return;
+ const lang=e.target.value;
+ hiddenLanguages=e.target.checked?hiddenLanguages.filter(x=>x!==lang):[...new Set([...hiddenLanguages,lang])];
+ render();if($('myListStatus'))$('myListStatus').textContent='Language visibility changed. Build / Refresh My List to update.';
+});
+$('showAllLanguages').onclick=()=>{hiddenLanguages=[];render()};
+$('hideAllLanguages').onclick=()=>{hiddenLanguages=languageNames();render()};
+function refreshCategoryOptions(){const el=$('catFilter'),current=el.value,values=[...new Set(channels.map(c=>c.group||'Unknown'))].sort((a,b)=>a.localeCompare(b));el.innerHTML='<option value="">All categories</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(values.includes(current))el.value=current}
+function playChannel(i){const c=channels[i];if(!c)return;const video=$('miniPlayer');$('nowPlaying').textContent=c.name;$('playerMessage').textContent=c.url;$('playerPlaceholder').classList.add('off');if(hlsInstance){hlsInstance.destroy();hlsInstance=null}video.pause();video.removeAttribute('src');video.load();if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=c.url;video.play().catch(()=>{$('playerMessage').textContent='Tap Play on the video. The stream may be offline or blocked.'})}else if(window.Hls&&Hls.isSupported()){hlsInstance=new Hls();hlsInstance.loadSource(c.url);hlsInstance.attachMedia(video);hlsInstance.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));hlsInstance.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)$('playerMessage').textContent='Playback failed: stream unavailable, unsupported, or blocked.'})}else{$('playerMessage').textContent='This browser does not support HLS playback.'}}
+
 const norm=s=>(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function say(s){$('status').textContent=s}
-function guessLang(s){s=(s||'').toLowerCase();if(/marathi|zee 24 taas|abp majha|saam tv|colors marathi|star pravah|sony marathi|tv9 marathi|jai maharashtra/.test(s))return'Marathi';if(/hindi|zee tv|star plus|colors tv|sony sab|sony entertainment|dd national|aaj tak|india tv|news18 india|republic bharat/.test(s))return'Hindi';if(/english|bbc|cnn|cnbc|discovery|animal planet|nat geo|history tv|cartoon network|hbo|movies now|espn|euronews/.test(s))return'English';return'Unknown'}
+const INDIAN_LANGUAGES=['Assamese','Bengali','Bhojpuri','Bodo','Dogri','English','Gujarati','Haryanvi','Hindi','Kannada','Kashmiri','Konkani','Maithili','Malayalam','Manipuri (Meitei)','Marathi','Mizo','Nepali','Odia','Punjabi','Rajasthani','Sanskrit','Santali','Sindhi','Tamil','Telugu','Tulu','Urdu','Chhattisgarhi','Khasi','Garo'];
+function cleanLanguage(raw){
+ let x=String(raw||'').trim().toLowerCase().replace(/[_-]+/g,' ');
+ const aliases=[
+ [/^(as|asm|assamese)$/,'Assamese'],[/^(bn|ben|bengali|bangla)$/,'Bengali'],[/^(bho|bhojpuri)$/,'Bhojpuri'],[/^(brx|bodo)$/,'Bodo'],[/^(doi|dogri)$/,'Dogri'],[/^(en|eng|english)$/,'English'],[/^(gu|guj|gujarati)$/,'Gujarati'],[/^(har|haryanvi)$/,'Haryanvi'],[/^(hi|hin|hindi)$/,'Hindi'],[/^(kn|kan|kannada)$/,'Kannada'],[/^(ks|kas|kashmiri)$/,'Kashmiri'],[/^(kok|konkani)$/,'Konkani'],[/^(mai|maithili)$/,'Maithili'],[/^(ml|mal|malayalam)$/,'Malayalam'],[/^(mni|manipuri|meitei)$/,'Manipuri (Meitei)'],[/^(mr|mar|marathi)$/,'Marathi'],[/^(lus|mizo)$/,'Mizo'],[/^(ne|nep|nepali)$/,'Nepali'],[/^(or|ori|odia|oriya)$/,'Odia'],[/^(pa|pan|punjabi)$/,'Punjabi'],[/^(raj|rajasthani)$/,'Rajasthani'],[/^(sa|san|sanskrit)$/,'Sanskrit'],[/^(sat|santali)$/,'Santali'],[/^(sd|snd|sindhi)$/,'Sindhi'],[/^(ta|tam|tamil)$/,'Tamil'],[/^(te|tel|telugu)$/,'Telugu'],[/^(tcy|tulu)$/,'Tulu'],[/^(ur|urd|urdu)$/,'Urdu'],[/^(hne|chhattisgarhi)$/,'Chhattisgarhi'],[/^(kha|khasi)$/,'Khasi'],[/^(grt|garo)$/,'Garo']
+ ];
+ for(const [re,name] of aliases)if(re.test(x))return name;
+ return INDIAN_LANGUAGES.find(v=>v.toLowerCase()===x)||'';
+}
+function guessLang(s){
+ const x=(s||'').toLowerCase();
+ const patterns=[
+ ['Marathi',/marathi|zee 24 taas|abp majha|saam tv|colors marathi|star pravah|sony marathi|tv9 marathi|jai maharashtra/],
+ ['Punjabi',/punjabi|panjabi|ptc punjabi|zee punjabi|chardikla/],
+ ['Telugu',/telugu|zee telugu|etv telugu|maa tv|gemini tv|ntv telugu|tv9 telugu/],
+ ['Tamil',/tamil|sun tv|kalaignar|puthiya thalaimurai|polimer/],
+ ['Kannada',/kannada|suvarna|colors kannada|zee kannada|udaya tv/],
+ ['Malayalam',/malayalam|asianet|mazhavil manorama|surya tv|media one/],
+ ['Bengali',/bengali|bangla|zee bangla|star jalsha|colors bangla|abp ananda/],
+ ['Gujarati',/gujarati|zee gujarati|colors gujarati|sandesh news/],
+ ['Odia',/odia|oriya|zee odia|kanak news|otv/],
+ ['Assamese',/assamese|rang tv|dy365|pratidin time/],
+ ['Bhojpuri',/bhojpuri|bhojpuri cinema|bhojpuri dhamaka/],
+ ['Haryanvi',/haryanvi|haryana/],
+ ['Rajasthani',/rajasthani/],
+ ['Hindi',/hindi|zee tv|star plus|colors tv|sony sab|sony entertainment|dd national|aaj tak|india tv|news18 india|republic bharat/],
+ ['English',/english|bbc|cnn|cnbc|discovery|animal planet|nat geo|history tv|cartoon network|hbo|movies now|espn|euronews/]
+ ];
+ for(const [name,re] of patterns)if(re.test(x))return name;
+ return 'Unknown';
+}
 function guessCat(s){s=(s||'').toLowerCase();if(/news|aaj tak|ndtv|republic|tv9|times now|bbc news/.test(s))return'News';if(/sport|star sports|sony ten|espn/.test(s))return'Sports';if(/movie|cinema|pictures|max|hbo|flix|gold|action/.test(s))return'Movies';if(/music|mtv|9xm|zoom|vh1/.test(s))return'Music';if(/kids|cartoon|nick|pogo|disney junior/.test(s))return'Kids';if(/devotional|bhakti|spiritual|sanskar|aastha/.test(s))return'Devotional';if(/food|travel|discovery|nat geo|animal planet|history/.test(s))return'Infotainment';return'Unknown'}
-function parseM3U(t){let out=[],meta=null;for(let l of t.replace(/^\uFEFF/,'').split(/\r?\n/)){l=l.trim();if(l.startsWith('#EXTINF')){let attr=k=>(l.match(new RegExp(k+'="([^"]*)"','i'))||[])[1]||'';meta={name:l.split(',').slice(1).join(',').trim()||'Unknown channel',id:attr('tvg-id'),logo:attr('tvg-logo'),group:attr('group-title'),lang:attr('tvg-language')};}else if(l&&!l.startsWith('#')&&meta){let raw=meta.lang;let lang=raw?( /marathi/i.test(raw)?'Marathi':/hindi/i.test(raw)?'Hindi':/english/i.test(raw)?'English':'Unknown'):guessLang(meta.name+' '+meta.group);out.push({name:meta.name,id:meta.id,logo:meta.logo,group:meta.group||guessCat(meta.name),lang,url:l,epgId:'',matched:false,keep:true});meta=null;}}return out}
+function parseM3U(t){let out=[],meta=null;for(let l of t.replace(/^\uFEFF/,'').split(/\r?\n/)){l=l.trim();if(l.startsWith('#EXTINF')){let attr=k=>(l.match(new RegExp(k+'="([^"]*)"','i'))||[])[1]||'';meta={name:l.split(',').slice(1).join(',').trim()||'Unknown channel',id:attr('tvg-id'),logo:attr('tvg-logo'),group:attr('group-title'),lang:attr('tvg-language')};}else if(l&&!l.startsWith('#')&&meta){let raw=meta.lang;let lang=cleanLanguage(raw)||guessLang(meta.name+' '+meta.group);out.push({name:meta.name,id:meta.id,logo:meta.logo,group:meta.group||guessCat(meta.name),lang,url:l,epgId:'',matched:false,keep:true,number:'',favorite:false});meta=null;}}return out}
 function parseEPG(t){let d=new DOMParser().parseFromString(t,'application/xml');if(d.querySelector('parsererror'))throw Error('Invalid XMLTV document');return [...d.querySelectorAll('channel')].map(n=>({id:n.getAttribute('id')||'',name:n.querySelector('display-name')?.textContent?.trim()||''})).filter(x=>x.id)}
 function match(){let ids=new Set(epg.map(x=>x.id)),names=new Map(epg.map(x=>[norm(x.name),x.id]));channels.forEach(c=>{if(c.id&&ids.has(c.id)){c.matched=true;c.epgId=c.id}else{let id=names.get(norm(c.name));c.matched=!!id;c.epgId=id||''}})}
-function visibleIndices(){let q=norm($('search').value),l=$('langFilter').value,m=$('matchFilter').value;return channels.map((c,i)=>i).filter(i=>{let c=channels[i];return(!q||norm(c.name+' '+c.id+' '+c.epgId).includes(q))&&(!l||c.lang===l)&&(!m||(m==='matched'?c.matched:m==='unmatched'?(epg.length>0&&!c.matched):m==='noepg'?epg.length===0:(c.lang==='Unknown'||c.group==='Unknown')))})}
-function render(){let ix=visibleIndices();$('rows').innerHTML=ix.length?ix.map(i=>{let c=channels[i];return `<tr><td><input type="checkbox" class="keep" data-i="${i}" ${c.keep?'checked':''}></td><td><b>${esc(c.name)}</b><br><span class="muted">${esc(c.id||'No tvg-id')}</span></td><td><select class="lang" data-i="${i}">${['English','Hindi','Marathi','Unknown'].map(v=>`<option ${v===c.lang?'selected':''}>${v}</option>`).join('')}</select></td><td><select class="cat" data-i="${i}">${['News','Entertainment','Movies','Sports','Music','Kids','Devotional','Infotainment','General','Unknown'].map(v=>`<option ${v===c.group?'selected':''}>${v}</option>`).join('')}</select></td><td>${c.matched?'<span class="ok">Matched</span>':'<span class="bad">Unmatched</span>'}</td><td><input class="epgid" data-i="${i}" value="${esc(c.epgId)}" placeholder="EPG ID"></td><td class="url" title="${esc(c.url)}">${esc(c.url)}</td></tr>`}).join(''):'<tr><td colspan="7" class="muted">No channels match the filters.</td></tr>';$('nAll').textContent=channels.length;$('nMatch').textContent=channels.filter(c=>c.matched).length;$('nUn').textContent=channels.filter(c=>!c.matched).length;$('nKeep').textContent=channels.filter(c=>c.keep).length;$('nUnknown').textContent=channels.filter(c=>c.lang==='Unknown'||c.group==='Unknown').length}
-$('rows').addEventListener('change',e=>{let i=+e.target.dataset.i;if(e.target.classList.contains('keep'))channels[i].keep=e.target.checked;if(e.target.classList.contains('lang'))channels[i].lang=e.target.value;if(e.target.classList.contains('cat'))channels[i].group=e.target.value;if(e.target.classList.contains('epgid')){channels[i].epgId=e.target.value.trim();channels[i].matched=!!channels[i].epgId}render()});
-['search','langFilter','matchFilter'].forEach(id=>$(id).addEventListener('input',render));
+function visibleIndices(){let q=norm($('search').value),l=$('langFilter').value,cat=$('catFilter').value,m=$('matchFilter').value;return channels.map((c,i)=>i).filter(i=>{let c=channels[i];return languageIsVisible(c.lang)&&(!q||norm(c.name+' '+c.id+' '+c.epgId).includes(q))&&(!l||c.lang===l)&&(!cat||c.group===cat)&&(!m||(m==='matched'?c.matched:m==='unmatched'?(epg.length>0&&!c.matched):m==='noepg'?epg.length===0:(c.lang==='Unknown'||c.group==='Unknown')))})}
+function render(){refreshCategoryOptions();renderLanguageVisibility();let ix=visibleIndices();$('rows').innerHTML=ix.length?ix.map(i=>{let c=channels[i];return `<tr><td><button type="button" class="playChannel secondary" data-play="${i}">▶ Play</button></td><td><input type="checkbox" class="keep" data-i="${i}" ${c.keep?'checked':''}></td><td><button type="button" class="favorite" data-fav="${i}" title="Toggle favourite">${c.favorite?'★':'☆'}</button></td><td><input class="number-input channel-number" type="number" min="1" data-i="${i}" value="${esc(c.number||'')}" placeholder="Auto"></td><td><b>${esc(c.name)}</b><br><span class="muted">${esc(c.id||'No tvg-id')}</span></td><td><select class="lang" data-i="${i}">${[...INDIAN_LANGUAGES,'Unknown'].map(v=>`<option ${v===c.lang?'selected':''}>${v}</option>`).join('')}</select></td><td><select class="cat" data-i="${i}">${['News','Entertainment','Movies','Sports','Music','Kids','Devotional','Infotainment','General','Unknown'].map(v=>`<option ${v===c.group?'selected':''}>${v}</option>`).join('')}</select></td><td>${c.matched?'<span class="ok">Matched</span>':'<span class="bad">Unmatched</span>'}</td><td><input class="epgid" data-i="${i}" value="${esc(c.epgId)}" placeholder="EPG ID"></td><td class="url" title="${esc(c.url)}">${esc(c.url)}</td><td><button type="button" class="secondary" data-edit="${i}" style="width:auto;padding:5px 8px">Edit</button> <button type="button" class="warn" data-delete="${i}" style="width:auto;padding:5px 8px">Delete</button></td></tr>`}).join(''):'<tr><td colspan="11" class="muted">No channels match the filters.</td></tr>';$('nAll').textContent=channels.length;$('nMatch').textContent=channels.filter(c=>c.matched).length;$('nUn').textContent=channels.filter(c=>!c.matched).length;$('nKeep').textContent=channels.filter(c=>c.keep).length;$('nUnknown').textContent=channels.filter(c=>c.lang==='Unknown'||c.group==='Unknown').length}
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)playChannel(+b.dataset.play)});
+$('stopPlayer').onclick=()=>{const v=$('miniPlayer');v.pause();v.removeAttribute('src');v.load();if(hlsInstance){hlsInstance.destroy();hlsInstance=null}$('nowPlaying').textContent='No channel selected';$('playerMessage').textContent='Playback stopped.';$('playerPlaceholder').classList.remove('off')};
+$('rows').addEventListener('change',e=>{let i=+e.target.dataset.i;if(e.target.classList.contains('keep'))channels[i].keep=e.target.checked;if(e.target.classList.contains('lang'))channels[i].lang=e.target.value;if(e.target.classList.contains('cat'))channels[i].group=e.target.value;if(e.target.classList.contains('epgid')){channels[i].epgId=e.target.value.trim();channels[i].matched=!!channels[i].epgId}if($('myListStatus'))$('myListStatus').textContent='Channel details changed. Tap Build / Refresh My List to update the preview.';render()});
+['search','langFilter','catFilter','matchFilter'].forEach(id=>$(id).addEventListener('input',render));
 async function readUrl(url){let r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status+' while fetching '+url);if(/\.gz($|\?)/i.test(url)){if(!('DecompressionStream'in window))throw Error('Browser cannot decompress gzip; import downloaded uncompressed XML');let ds=new DecompressionStream('gzip');return new Response(r.body.pipeThrough(ds)).text()}return r.text()}
 $('fetch').onclick=async()=>{try{say('Fetching M3U…');channels=parseM3U(await readUrl($('m3uUrl').value.trim()));if($('epgUrl').value.trim()){say('Fetching EPG XML…');epg=parseEPG(await readUrl($('epgUrl').value.trim()))}else epg=[];match();render();say(`Imported ${channels.length} playlist entries and ${epg.length} EPG channel IDs. Review the list and save.`)}catch(e){say('Fetch failed: '+e.message+'\nThis is commonly caused by CORS. Download both files and import them using the file inputs.')}};
 $('m3uFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;channels=parseM3U(await f.text());match();render();say(`Imported ${channels.length} channels from ${f.name}`)};
 $('epgFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let t;if(f.name.toLowerCase().endsWith('.gz')){let ds=new DecompressionStream('gzip');t=await new Response(new Blob([await f.arrayBuffer()]).stream().pipeThrough(ds)).text()}else t=await f.text();epg=parseEPG(t);match();render();say(`Loaded ${epg.length} EPG channel IDs from ${f.name}`)}catch(err){say(err.message)}};
-function m3uText(){let a=channels.filter(c=>c.keep),o=['#EXTM3U'];a.forEach(c=>{let attrs=`tvg-id="${(c.epgId||c.id||'').replace(/"/g,'')}"`+(c.logo?` tvg-logo="${c.logo.replace(/"/g,'')}"`:'')+` group-title="${(c.group||'Unknown').replace(/"/g,'')}" tvg-language="${c.lang}"`;o.push(`#EXTINF:-1 ${attrs},${c.name.replace(/[\r\n]/g,' ')}`,c.url)});return o.join('\n')+'\n'}
+function m3uText(){let a=channels.filter(c=>c.keep&&languageIsVisible(c.lang)),o=['#EXTM3U'];a.forEach(c=>{let attrs=`tvg-id="${(c.epgId||c.id||'').replace(/"/g,'')}"`+(c.logo?` tvg-logo="${c.logo.replace(/"/g,'')}"`:'')+` group-title="${(c.group||'Unknown').replace(/"/g,'')}" tvg-language="${c.lang}"`;o.push(`#EXTINF:-1 ${attrs},${c.name.replace(/[\r\n]/g,' ')}`,c.url)});return o.join('\n')+'\n'}
 function download(n,s,t){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([s],{type:t}));a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
 $('export').onclick=()=>download('my-channels.m3u',m3uText(),'audio/x-mpegurl');
-$('saveLocal').onclick=()=>{localStorage.setItem('iptvManagerData',JSON.stringify({channels,epg,m3uUrl:$('m3uUrl').value,epgUrl:$('epgUrl').value}));say('Saved locally in this browser on this device.')};
-$('restoreLocal').onclick=()=>{try{let d=JSON.parse(localStorage.getItem('iptvManagerData'));if(!d)throw Error('No saved data');channels=d.channels||[];epg=d.epg||[];$('m3uUrl').value=d.m3uUrl||'';$('epgUrl').value=d.epgUrl||'';render();say('Restored saved list.')}catch(e){say(e.message)}};
-$('selectVisible').onclick=()=>{visibleIndices().forEach(i=>channels[i].keep=true);render()};$('deselectVisible').onclick=()=>{visibleIndices().forEach(i=>channels[i].keep=false);render()};
+$('saveLocal').onclick=()=>{localStorage.setItem('iptvManagerData',JSON.stringify({channels,epg,hiddenLanguages,m3uUrl:$('m3uUrl').value,epgUrl:$('epgUrl').value}));say('Saved locally in this browser on this device.')};
+$('restoreLocal').onclick=()=>{try{let d=JSON.parse(localStorage.getItem('iptvManagerData'));if(!d)throw Error('No saved data');channels=d.channels||[];epg=d.epg||[];hiddenLanguages=d.hiddenLanguages||[];$('m3uUrl').value=d.m3uUrl||'';$('epgUrl').value=d.epgUrl||'';render();say('Restored saved list.')}catch(e){say(e.message)}};
+$('selectVisible').onclick=()=>{visibleIndices().forEach(i=>channels[i].keep=true);if($('myListStatus'))$('myListStatus').textContent='Selection changed. Refresh your list.';render()};$('deselectVisible').onclick=()=>{visibleIndices().forEach(i=>channels[i].keep=false);if($('myListStatus'))$('myListStatus').textContent='Selection changed. Refresh your list.';render()};
 $('dedupe').onclick=()=>{let seen=new Set(),before=channels.length;channels=channels.filter(c=>{let k=c.url.trim();if(seen.has(k))return false;seen.add(k);return true});render();say(`Removed ${before-channels.length} duplicate stream URLs.`)};
 function b64utf8(s){let bytes=new TextEncoder().encode(s),bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
 function pageUrl(){let o=$('owner').value.trim(),r=$('repo').value.trim(),p=$('path').value.trim().replace(/^\/+/,''),br=$('branch').value.trim()||'main';if(!o||!r||!p)return'';return `https://${o}.github.io/${r}/${p.split('/').map(encodeURIComponent).join('/')}`}
 ['owner','repo','path','branch'].forEach(id=>$(id).addEventListener('input',()=>$('publishedUrl').textContent=pageUrl()||'Enter repository details to preview the GitHub Pages URL.'));
 $('copyUrl').onclick=async()=>{let u=pageUrl();if(!u){$('publishStatus').textContent='Enter username, repository and file path first.';return}await navigator.clipboard.writeText(u);$('publishStatus').textContent='URL copied. Enable GitHub Pages and wait for deployment before using it.'};
 $('publish').onclick=async()=>{let owner=$('owner').value.trim(),repo=$('repo').value.trim(),branch=$('branch').value.trim()||'main',path=$('path').value.trim().replace(/^\/+/,''),token=$('token').value.trim();if(!owner||!repo||!path||!token){$('publishStatus').textContent='Enter GitHub username, repository, file path and token.';return}if(!channels.some(c=>c.keep)){$('publishStatus').textContent='Select at least one channel before publishing.';return}let out=$('publishStatus');out.textContent='Checking repository file…';try{let api=`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;let headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};let old=await fetch(api+'?ref='+encodeURIComponent(branch),{headers});let sha=null;if(old.ok){let d=await old.json();sha=d.sha}else if(old.status!==404)throw Error('GitHub check failed: '+old.status+' '+(await old.text()).slice(0,300));let body={message:'Update curated IPTV playlist',content:b64utf8(m3uText()),branch};if(sha)body.sha=sha;let put=await fetch(api,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});let result=await put.json();if(!put.ok)throw Error(result.message||'GitHub upload failed');$('publishedUrl').textContent=pageUrl();out.textContent='Published successfully to GitHub repository. Commit: '+(result.commit?.sha||'created')+'\nGitHub Pages may take a few minutes to deploy. Enable Settings → Pages → Deploy from a branch → '+branch+' → /(root). Then use the URL above in your IPTV player.';$('token').value='';}catch(e){out.textContent='Publish failed: '+e.message+'\nCheck token repository access, Contents: Read and write permission, branch name, and repository owner/name.'}};
-$('backup').onclick=()=>download('iptv-manager-backup.json',JSON.stringify({channels,epg,m3uUrl:$('m3uUrl').value,epgUrl:$('epgUrl').value},null,2),'application/json');
-$('restore').onclick=()=>$('jsonFile').click();$('jsonFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());channels=d.channels||[];epg=d.epg||[];$('m3uUrl').value=d.m3uUrl||'';$('epgUrl').value=d.epgUrl||'';render();say('Backup restored.')}catch(err){say('Invalid JSON backup: '+err.message)}};
-$('csv').onclick=()=>{let a=[['Channel','Language','Category','Matched','EPG ID','Stream URL','Selected'],...channels.map(c=>[c.name,c.lang,c.group,c.matched,c.epgId,c.url,c.keep])];download('channel-review.csv',a.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+$('backup').onclick=()=>download('iptv-manager-backup.json',JSON.stringify({channels,epg,hiddenLanguages,m3uUrl:$('m3uUrl').value,epgUrl:$('epgUrl').value},null,2),'application/json');
+$('restore').onclick=()=>$('jsonFile').click();$('jsonFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());channels=d.channels||[];epg=d.epg||[];hiddenLanguages=d.hiddenLanguages||[];$('m3uUrl').value=d.m3uUrl||'';$('epgUrl').value=d.epgUrl||'';render();say('Backup restored.')}catch(err){say('Invalid JSON backup: '+err.message)}};
+$('csv').onclick=()=>{let a=[['Channel','Language','Category','Matched','EPG ID','Stream URL','Selected'],...channels.filter(c=>languageIsVisible(c.lang)).map(c=>[c.name,c.lang,c.group,c.matched,c.epgId,c.url,c.keep])];download('channel-review.csv',a.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+
+let readyList=[];
+function makeReadyList(){
+  readyList=channels.filter(c=>c.keep&&languageIsVisible(c.lang)).slice().sort((a,b)=>(a.lang||'Unknown').localeCompare(b.lang||'Unknown')||(a.group||'Unknown').localeCompare(b.group||'Unknown')||a.name.localeCompare(b.name));
+  const langs=[...new Set(readyList.map(c=>c.lang||'Unknown'))],cats=[...new Set(readyList.map(c=>c.group||'Unknown'))];
+  $('readyTotal').textContent=readyList.length;$('readyLangs').textContent=langs.length;$('readyCats').textContent=cats.length;
+  $('downloadMyList').disabled=!readyList.length;$('downloadMyListCsv').disabled=!readyList.length;
+  if(!readyList.length){$('myListPreview').textContent='No channels selected. Tick “Use” for the channels you want, then build your list.';$('myListStatus').textContent='List is empty.';return}
+  const groups={};readyList.forEach(c=>{const l=c.lang||'Unknown',g=c.group||'Unknown';(groups[l]??={})[g]??=[];groups[l][g].push(c)});
+  $('myListPreview').innerHTML=Object.entries(groups).map(([lang,cats])=>`<div style="margin-bottom:12px"><h3 style="font-size:15px;margin:8px 0;color:#1d4ed8">🌐 ${esc(lang)} (${Object.values(cats).reduce((n,a)=>n+a.length,0)})</h3>${Object.entries(cats).map(([cat,list])=>`<div style="padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:8px"><b>📁 ${esc(cat)} (${list.length})</b><ol style="margin:6px 0 0;padding-left:22px">${list.map(c=>`<li style="padding:3px 0">${esc(c.name)}</li>`).join('')}</ol></div>`).join('')}</div>`).join('');
+  $('myListStatus').textContent=`Ready: ${readyList.length} selected channels grouped into ${langs.length} languages and ${cats.length} categories.`;
+}
+function readyM3U(){
+  const out=['#EXTM3U'];
+  readyList.forEach(c=>{const attrs=`tvg-id="${(c.epgId||c.id||'').replace(/"/g,'')}"`+(c.logo?` tvg-logo="${c.logo.replace(/"/g,'')}"`:'')+` group-title="${(c.group||'Unknown').replace(/"/g,'')}" tvg-language="${(c.lang||'Unknown').replace(/"/g,'')}"`;out.push(`#EXTINF:-1 ${attrs},${c.name.replace(/[\\r\\n]/g,' ')}`,c.url)});
+  return out.join('\\n')+'\\n';
+}
+$('buildMyList').onclick=makeReadyList;
+$('downloadMyList').onclick=()=>{if(!readyList.length)makeReadyList();if(readyList.length)download('my-language-category-list.m3u',readyM3U(),'audio/x-mpegurl')};
+$('downloadMyListCsv').onclick=()=>{if(!readyList.length)makeReadyList();if(readyList.length){const data=[['Language','Category','Channel','EPG ID','Stream URL'],...readyList.map(c=>[c.lang,c.group,c.name,c.epgId||c.id,c.url])];download('my-language-category-list.csv',data.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\n'),'text/csv')}};
+
+
+ // Ultimate manager extensions
+ let favoriteFilter=false;
+ function fillLanguageSelect(){
+   const el=$('newChannelLang'); if(!el||el.options.length)return;
+   el.innerHTML=[...INDIAN_LANGUAGES,'Unknown'].map(v=>`<option>${esc(v)}</option>`).join('');
+ }
+ function refreshMergeOptions(){
+   const el=$('mergeFrom'); if(!el)return;
+   const vals=[...new Set(channels.map(c=>c.group||'Unknown'))].sort();
+   el.innerHTML=vals.map(v=>`<option>${esc(v)}</option>`).join('');
+ }
+ function autoSave(){
+   try{localStorage.setItem('iptvManagerData',JSON.stringify({channels,epg,hiddenLanguages,m3uUrl:$('m3uUrl')?.value||'',epgUrl:$('epgUrl')?.value||''}));}catch(e){}
+ }
+ function addChannel(){
+   const name=$('newChannelName').value.trim(),url=$('newChannelUrl').value.trim();
+   if(!name||!url){$('ultimateStatus').textContent='Channel name and stream URL are required.';return}
+   const number=$('newChannelNumber').value.trim();
+   channels.push({name,url,id:'',logo:$('newChannelLogo').value.trim(),group:$('newChannelCat').value.trim()||'General',lang:$('newChannelLang').value||'Unknown',epgId:'',matched:false,keep:true,number:number?Number(number):'',favorite:false});
+   ['newChannelName','newChannelUrl','newChannelNumber','newChannelLogo'].forEach(id=>$(id).value='');
+   $('ultimateStatus').textContent='Channel added.'; render();
+ }
+ $('addChannel').onclick=addChannel;
+ $('favoriteOnly').onclick=()=>{favoriteFilter=true;render()};
+ $('clearFavoriteFilter').onclick=()=>{favoriteFilter=false;render()};
+ $('deleteUnused').onclick=()=>{const n=channels.length;channels=channels.filter(c=>c.keep);$('ultimateStatus').textContent=`Deleted ${n-channels.length} unselected channels.`;render()};
+ $('mergeCategories').onclick=()=>{
+   const from=$('mergeFrom').value,to=$('mergeTo').value.trim();
+   if(!from||!to){$('ultimateStatus').textContent='Choose a source category and enter a target category.';return}
+   channels.forEach(c=>{if((c.group||'Unknown')===from)c.group=to});
+   $('ultimateStatus').textContent=`Merged "${from}" into "${to}".`;render();
+ };
+ $('rows').addEventListener('click',e=>{
+   const f=e.target.closest('[data-fav]'); if(f){const i=+f.dataset.fav;if(channels[i])channels[i].favorite=!channels[i].favorite;render();return;}
+   const d=e.target.closest('[data-delete]'); if(d){const i=+d.dataset.delete;if(channels[i]&&confirm('Delete '+channels[i].name+'?')){channels.splice(i,1);$('ultimateStatus').textContent='Channel deleted.';render();}return;}
+   const ed=e.target.closest('[data-edit]'); if(ed){const i=+ed.dataset.edit,c=channels[i];if(!c)return;const name=prompt('Edit channel name:',c.name);if(name!==null&&name.trim()){c.name=name.trim();const url=prompt('Edit stream URL:',c.url);if(url!==null&&url.trim())c.url=url.trim();render();$('ultimateStatus').textContent='Channel updated.';}}
+ });
+ $('rows').addEventListener('change',e=>{
+   if(e.target.classList.contains('channel-number')){const i=+e.target.dataset.i;if(channels[i])channels[i].number=e.target.value?Number(e.target.value):'';autoSave();}
+ });
+ const previousVisibleIndices=visibleIndices;
+ visibleIndices=function(){
+   const ids=previousVisibleIndices();
+   return favoriteFilter?ids.filter(i=>channels[i].favorite):ids;
+ };
+ // Extend language choices in the main table to every supported Indian language.
+ const originalRender=render;
+ render=function(){originalRender();refreshMergeOptions();fillLanguageSelect();autoSave()};
+ // Auto restore last autosaved state on opening this page.
+ try{
+   const saved=JSON.parse(localStorage.getItem('iptvManagerData')||'null');
+   if(saved&&Array.isArray(saved.channels)){channels=saved.channels;epg=saved.epg||[];hiddenLanguages=saved.hiddenLanguages||[];if(saved.m3uUrl)$('m3uUrl').value=saved.m3uUrl;if(saved.epgUrl)$('epgUrl').value=saved.epgUrl;}
+ }catch(e){}
+
 render();
 </script></body></html>
