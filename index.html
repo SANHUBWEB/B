@@ -272,11 +272,15 @@ $('fetch').onclick=async()=>{
  const urls=playlistUrls();
  if(!urls.length){say('Please paste at least one M3U / M3U8 URL.');return}
  sourceResults=[];renderSourceReport();
- const all=[],seen=new Set(channels.map(c=>(c.url||'').trim()).filter(Boolean));
+ // A new URL batch is a replacement import: deduplicate only within this batch,
+ // never against the previously saved channel catalogue.
+ const all=[],seen=new Set();
+ let successfulSources=0;
  for(let n=0;n<urls.length;n++){
   const url=urls[n];say(`Loading playlist ${n+1}/${urls.length}…\n${url}`);
   try{
    const parsed=parseM3U(await readUrl(url));
+   successfulSources++;
    let loaded=0,duplicates=0;
    parsed.forEach(c=>{
     c.sourceUrl=url;
@@ -288,14 +292,18 @@ $('fetch').onclick=async()=>{
   }catch(err){sourceResults.push({url,loaded:0,duplicates:0,ok:false,status:'Failed: '+err.message})}
   renderSourceReport();
  }
- channels=channels.concat(all);
+ // Replace old imported channels only when at least one new stream was parsed.
+ // If every URL fails or returns no usable channels, keep the previous catalogue safe.
+ if(all.length){channels=all;}
  if($('epgUrl').value.trim()){
   try{say('Loading EPG and matching channels…');epg=parseEPG(await readUrl($('epgUrl').value.trim()))}
   catch(e){epg=[];say('Playlist load complete. EPG load failed: '+e.message)}
  }else{epg=[]}
  match();render();renderSourceReport();autoSave();
  const total=sourceResults.reduce((n,r)=>n+r.loaded,0),failed=sourceResults.filter(r=>!r.ok).length;
- say(`Completed ${urls.length} playlist URLs.\n${total} new channels loaded; ${sourceResults.reduce((n,r)=>n+r.duplicates,0)} duplicates skipped; ${failed} URLs failed.\nSee Playlist Load Report for each URL.`);
+ say(all.length
+  ? `Completed ${urls.length} playlist URLs.\nReplaced the previous channel list with ${total} channels from this new URL batch; ${sourceResults.reduce((n,r)=>n+r.duplicates,0)} duplicates skipped; ${failed} URLs failed.\n“My Selected List” remains saved separately. See Playlist Load Report for each URL.`
+  : `No new channels were loaded (${successfulSources} URLs responded; ${failed} URLs failed). Your previous channel list has been kept safe.\nSee Playlist Load Report for each URL.`);
 };
 $('m3uFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;const parsed=parseM3U(await f.text());parsed.forEach(c=>c.sourceUrl='File: '+f.name);channels=channels.concat(parsed);match();render();say(`Imported ${parsed.length} channels from ${f.name}`)};
 $('epgFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let t;if(f.name.toLowerCase().endsWith('.gz')){let ds=new DecompressionStream('gzip');t=await new Response(new Blob([await f.arrayBuffer()]).stream().pipeThrough(ds)).text()}else t=await f.text();epg=parseEPG(t);match();render();say(`Loaded ${epg.length} EPG channel IDs from ${f.name}`)}catch(err){say(err.message)}};
